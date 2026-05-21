@@ -1,0 +1,21 @@
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra
+
+all: demo test
+
+demo: demo.cpp MembershipContainer.cpp membership.cpp GymMembership.cpp PoolMembership.cpp pricing.cpp
+	$(CXX) $(CXXFLAGS) -o demo demo.cpp MembershipContainer.cpp membership.cpp GymMembership.cpp PoolMembership.cpp pricing.cpp
+
+test: test.cpp MembershipContainer.cpp membership.cpp GymMembership.cpp PoolMembership.cpp pricing.cpp
+	$(CXX) $(CXXFLAGS) -o test test.cpp MembershipContainer.cpp membership.cpp GymMembership.cpp PoolMembership.cpp pricing.cpp
+
+run_demo: demo
+	./demo
+
+run_test: test
+	./test
+
+clean:
+	rm -f demo test *.o
+	
+rebuild: clean all
